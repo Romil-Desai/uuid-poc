@@ -1,0 +1,92 @@
+services:
+  postgres_uuid_v4:
+    image: postgres:18
+    container_name: postgres_uuid_v4
+    ports:
+      - "5544:5432"
+    environment:
+      POSTGRES_USER: bench
+      POSTGRES_PASSWORD: bench
+      POSTGRES_DB: bench_uuid_v4
+    command:
+      - postgres
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - work_mem=16MB
+      - -c
+      - maintenance_work_mem=64MB
+      - -c
+      - max_connections=200
+      - -c
+      - synchronous_commit=on
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bench -d bench_uuid_v4"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - pg_uuid_v4_data:/var/lib/postgresql
+
+  postgres_uuid_v7:
+    image: postgres:18
+    container_name: postgres_uuid_v7
+    ports:
+      - "5545:5432"
+    environment:
+      POSTGRES_USER: bench
+      POSTGRES_PASSWORD: bench
+      POSTGRES_DB: bench_uuid_v7
+    command:
+      - postgres
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - work_mem=16MB
+      - -c
+      - maintenance_work_mem=64MB
+      - -c
+      - max_connections=200
+      - -c
+      - synchronous_commit=on
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bench -d bench_uuid_v7"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - pg_uuid_v7_data:/var/lib/postgresql
+
+  postgres_mac_ts:
+    image: postgres:18
+    container_name: postgres_mac_ts
+    ports:
+      - "5546:5432"
+    environment:
+      POSTGRES_USER: bench
+      POSTGRES_PASSWORD: bench
+      POSTGRES_DB: bench_mac_ts
+    command:
+      - postgres
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - work_mem=16MB
+      - -c
+      - maintenance_work_mem=64MB
+      - -c
+      - max_connections=200
+      - -c
+      - synchronous_commit=on
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bench -d bench_mac_ts"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - pg_mac_ts_data:/var/lib/postgresql
+
+volumes:
+  pg_uuid_v4_data:
+  pg_uuid_v7_data:
+  pg_mac_ts_data:

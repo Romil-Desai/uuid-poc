@@ -1,0 +1,261 @@
+{
+  "started_at": "2026-04-03T13:04:10.433830443Z",
+  "finished_at": "2026-04-03T13:07:04.327122663Z",
+  "config": {
+    "rows": 1000000,
+    "batch_size": 1000,
+    "random_reads": 200,
+    "repetitions": 1,
+    "reset": true,
+    "payload_bytes": 32,
+    "output_json": "runs/run-20260403-130410/results.json",
+    "output_csv": "runs/run-20260403-130410/results.csv",
+    "skip_load": false,
+    "skip_storage": false,
+    "skip_random": true,
+    "skip_sequential": false,
+    "strategy_order": "random",
+    "warm_cache": false,
+    "read_mode": "bulk",
+    "read_batch_size": 1000,
+    "vacuum_analyze": false,
+    "max_conns": 4,
+    "node_id": 73588229205,
+    "cold_read_restart": true,
+    "restart_timeout": 60000000000
+  },
+  "environment": {
+    "postgres_version": "18.3 (Debian 18.3-1.pgdg13+1)",
+    "go_version": "go1.22.2",
+    "cpu": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz (8 cores visible)",
+    "memory": "3.76 GiB total",
+    "docker_version": "29.3.1",
+    "os": "linux",
+    "arch": "amd64"
+  },
+  "strategy_order": [
+    "mac_ts",
+    "uuid_v7",
+    "uuid_v4"
+  ],
+  "strategies": [
+    {
+      "strategy": "mac_ts",
+      "service": "postgres_mac_ts",
+      "id_storage": "uuid",
+      "description": "custom sortable 128-bit timestamp+node+sequence identifier encoded into PostgreSQL uuid",
+      "rows": 1000000,
+      "write_runs": [
+        {
+          "iteration": 1,
+          "total_ms": 21387.921507,
+          "rows_per_sec": 46755.36141614847,
+          "batch_p50_ms": 16.7443,
+          "batch_p95_ms": 35.6486,
+          "batch_min_ms": 11.567651,
+          "batch_max_ms": 461.9216,
+          "batch_count": 1000,
+          "analyze_mode": "analyze"
+        }
+      ],
+      "storage_runs": [
+        {
+          "iteration": 1,
+          "table_size_bytes": 101138432,
+          "index_size_bytes": 31563776,
+          "total_size_bytes": 132759552,
+          "bytes_per_row": 132.759552,
+          "index_name": "benchmark_items_pkey",
+          "index_definition": "CREATE UNIQUE INDEX benchmark_items_pkey ON public.benchmark_items USING btree (id)",
+          "index_type": "btree"
+        }
+      ],
+      "random_single_warm_runs": null,
+      "random_in_warm_runs": null,
+      "random_single_cold_runs": null,
+      "random_in_cold_runs": null,
+      "seq_warm_runs": null,
+      "ordered_warm_runs": null,
+      "seq_cold_runs": null,
+      "ordered_cold_runs": null,
+      "bulk_by_id_runs": [
+        {
+          "iteration": 1,
+          "flow": "ordered_by_id_plus_batch_fetch",
+          "step1_ms": 3092.466559,
+          "step3_ms": 8250.921379,
+          "total_ms": 11343.387938,
+          "rows_per_sec": 88157.08370953539,
+          "batch_count": 1000,
+          "read_batch_size": 1000,
+          "rows_returned": 1000000
+        }
+      ],
+      "bulk_by_created_at_runs": [
+        {
+          "iteration": 1,
+          "flow": "ordered_by_created_at_plus_batch_fetch",
+          "step1_ms": 1805.109813,
+          "step3_ms": 5367.254489,
+          "total_ms": 7172.364302,
+          "rows_per_sec": 139424.0389770988,
+          "batch_count": 1000,
+          "read_batch_size": 1000,
+          "rows_returned": 1000000
+        }
+      ],
+      "primary_key_index": "CREATE UNIQUE INDEX benchmark_items_pkey ON public.benchmark_items USING btree (id)",
+      "metadata": {
+        "bit_layout": "48-bit timestamp(ms) | 48-bit node id | 32-bit sequence",
+        "cold_reads": "enabled",
+        "id_note": "custom sortable 128-bit identifier encoded into PostgreSQL uuid"
+      }
+    },
+    {
+      "strategy": "uuid_v7",
+      "service": "postgres_uuid_v7",
+      "id_storage": "uuid",
+      "description": "native PostgreSQL uuid populated with time-ordered UUID v7 values",
+      "rows": 1000000,
+      "write_runs": [
+        {
+          "iteration": 1,
+          "total_ms": 28976.341008,
+          "rows_per_sec": 34510.913566482144,
+          "batch_p50_ms": 16.5355,
+          "batch_p95_ms": 47.566606,
+          "batch_min_ms": 11.736199,
+          "batch_max_ms": 976.7174,
+          "batch_count": 1000,
+          "analyze_mode": "analyze"
+        }
+      ],
+      "storage_runs": [
+        {
+          "iteration": 1,
+          "table_size_bytes": 101138432,
+          "index_size_bytes": 31563776,
+          "total_size_bytes": 132767744,
+          "bytes_per_row": 132.767744,
+          "index_name": "benchmark_items_pkey",
+          "index_definition": "CREATE UNIQUE INDEX benchmark_items_pkey ON public.benchmark_items USING btree (id)",
+          "index_type": "btree"
+        }
+      ],
+      "random_single_warm_runs": null,
+      "random_in_warm_runs": null,
+      "random_single_cold_runs": null,
+      "random_in_cold_runs": null,
+      "seq_warm_runs": null,
+      "ordered_warm_runs": null,
+      "seq_cold_runs": null,
+      "ordered_cold_runs": null,
+      "bulk_by_id_runs": [
+        {
+          "iteration": 1,
+          "flow": "ordered_by_id_plus_batch_fetch",
+          "step1_ms": 1843.775071,
+          "step3_ms": 5559.831964,
+          "total_ms": 7403.607035,
+          "rows_per_sec": 135069.2973401444,
+          "batch_count": 1000,
+          "read_batch_size": 1000,
+          "rows_returned": 1000000
+        }
+      ],
+      "bulk_by_created_at_runs": [
+        {
+          "iteration": 1,
+          "flow": "ordered_by_created_at_plus_batch_fetch",
+          "step1_ms": 1896.607938,
+          "step3_ms": 5040.946119,
+          "total_ms": 6937.554057,
+          "rows_per_sec": 144143.02098172467,
+          "batch_count": 1000,
+          "read_batch_size": 1000,
+          "rows_returned": 1000000
+        }
+      ],
+      "primary_key_index": "CREATE UNIQUE INDEX benchmark_items_pkey ON public.benchmark_items USING btree (id)",
+      "metadata": {
+        "cold_reads": "enabled",
+        "id_note": "native PostgreSQL uuid"
+      }
+    },
+    {
+      "strategy": "uuid_v4",
+      "service": "postgres_uuid_v4",
+      "id_storage": "uuid",
+      "description": "native PostgreSQL uuid populated with random UUID v4 values",
+      "rows": 1000000,
+      "write_runs": [
+        {
+          "iteration": 1,
+          "total_ms": 29981.44423,
+          "rows_per_sec": 33353.96361591484,
+          "batch_p50_ms": 20.727,
+          "batch_p95_ms": 62.606718,
+          "batch_min_ms": 13.9687,
+          "batch_max_ms": 469.531727,
+          "batch_count": 1000,
+          "analyze_mode": "analyze"
+        }
+      ],
+      "storage_runs": [
+        {
+          "iteration": 1,
+          "table_size_bytes": 101138432,
+          "index_size_bytes": 38363136,
+          "total_size_bytes": 139567104,
+          "bytes_per_row": 139.567104,
+          "index_name": "benchmark_items_pkey",
+          "index_definition": "CREATE UNIQUE INDEX benchmark_items_pkey ON public.benchmark_items USING btree (id)",
+          "index_type": "btree"
+        }
+      ],
+      "random_single_warm_runs": null,
+      "random_in_warm_runs": null,
+      "random_single_cold_runs": null,
+      "random_in_cold_runs": null,
+      "seq_warm_runs": null,
+      "ordered_warm_runs": null,
+      "seq_cold_runs": null,
+      "ordered_cold_runs": null,
+      "bulk_by_id_runs": [
+        {
+          "iteration": 1,
+          "flow": "ordered_by_id_plus_batch_fetch",
+          "step1_ms": 5902.502848,
+          "step3_ms": 10070.354557,
+          "total_ms": 15972.857405,
+          "rows_per_sec": 62606.20593075407,
+          "batch_count": 1000,
+          "read_batch_size": 1000,
+          "rows_returned": 1000000
+        }
+      ],
+      "bulk_by_created_at_runs": [
+        {
+          "iteration": 1,
+          "flow": "ordered_by_created_at_plus_batch_fetch",
+          "step1_ms": 1100.604323,
+          "step3_ms": 9199.373984,
+          "total_ms": 10299.978307,
+          "rows_per_sec": 97087.58311853792,
+          "batch_count": 1000,
+          "read_batch_size": 1000,
+          "rows_returned": 1000000
+        }
+      ],
+      "primary_key_index": "CREATE UNIQUE INDEX benchmark_items_pkey ON public.benchmark_items USING btree (id)",
+      "metadata": {
+        "cold_reads": "enabled",
+        "id_note": "native PostgreSQL uuid"
+      }
+    }
+  ],
+  "notes": null,
+  "random_seed": 1775221450433830540,
+  "position_seed": 42,
+  "cold_read_status": "enabled"
+}
